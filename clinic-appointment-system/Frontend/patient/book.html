@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block title %}Book with Dr. {{ doctor.user.name }} · Meridian Clinic{% endblock %}
+{% block content %}
+
+<div class="page-header">
+  <h1>Book with Dr. {{ doctor.user.name }}</h1>
+  <p>{{ doctor.specialization }} &middot; {{ doctor.qualification }} &middot; Consultation fee ₹{{ "%.0f"|format(doctor.consultation_fee) }}</p>
+</div>
+
+<div class="card">
+  <form class="form">
+    <div>
+      <label for="date-picker">Choose a date</label>
+      <input
+        type="date"
+        id="date-picker"
+        value="{{ selected_date }}"
+        min="{{ min_date }}"
+        onchange="location.href='/patient/book/{{ doctor.id }}?selected_date=' + this.value"
+      >
+    </div>
+  </form>
+</div>
+
+<form class="form" method="post" action="/patient/book/{{ doctor.id }}" style="margin-top:20px;">
+  <input type="hidden" name="appointment_date" value="{{ selected_date }}">
+
+  <div>
+    <label>Available time slots</label>
+    {% if available_slots %}
+    <div class="slot-grid">
+      {% for slot in available_slots %}
+      <input type="radio" name="appointment_time" value="{{ slot }}" id="slot-{{ slot }}" {{ 'required' if loop.first else '' }}>
+      <label for="slot-{{ slot }}">{{ slot }}</label>
+      {% endfor %}
+    </div>
+    {% else %}
+    <div class="empty-note">
+      {% if not has_any_availability %}
+        Dr. {{ doctor.user.name }} hasn't published a schedule yet. Please check back later.
+      {% else %}
+        No open slots on this date. Try choosing another day above.
+      {% endif %}
+    </div>
+    {% endif %}
+  </div>
+
+  <div>
+    <label for="reason">Reason for visit (optional)</label>
+    <textarea id="reason" name="reason" placeholder="Briefly describe what's bringing you in"></textarea>
+  </div>
+
+  <button type="submit" class="btn btn-coral btn-block" {{ 'disabled' if not available_slots else '' }}>Confirm booking</button>
+</form>
+
+{% endblock %}

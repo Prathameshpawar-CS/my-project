@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}Meridian Clinic{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+{% if current_user %}
+<div class="shell">
+  <aside class="sidebar">
+    <div class="brand">
+      <span class="brand-mark">Meridian</span>
+      <svg class="pulse-line" viewBox="0 0 220 20" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0,10 H68 L78,10 L86,2 L96,18 L106,10 L118,10 L126,5 L136,15 L146,10 H220" />
+      </svg>
+      <span class="brand-sub">Clinic</span>
+    </div>
+
+    <nav class="nav">
+      {% if current_user.role == "patient" %}
+        <a href="/patient/dashboard" class="{{ 'active' if request.url.path == '/patient/dashboard' else '' }}">Dashboard</a>
+        <a href="/patient/doctors" class="{{ 'active' if request.url.path == '/patient/doctors' else '' }}">Find a doctor</a>
+        <a href="/patient/appointments" class="{{ 'active' if request.url.path == '/patient/appointments' else '' }}">My appointments</a>
+        <a href="/patient/medical-records" class="{{ 'active' if request.url.path == '/patient/medical-records' else '' }}">Medical records</a>
+      {% elif current_user.role == "doctor" %}
+        <a href="/doctor/dashboard" class="{{ 'active' if request.url.path == '/doctor/dashboard' else '' }}">Dashboard</a>
+        <a href="/doctor/appointments" class="{{ 'active' if request.url.path == '/doctor/appointments' else '' }}">Appointments</a>
+        <a href="/doctor/schedule" class="{{ 'active' if request.url.path == '/doctor/schedule' else '' }}">My schedule</a>
+        <a href="/doctor/patients" class="{{ 'active' if request.url.path == '/doctor/patients' else '' }}">My patients</a>
+      {% elif current_user.role == "admin" %}
+        <a href="/admin/dashboard" class="{{ 'active' if request.url.path == '/admin/dashboard' else '' }}">Overview</a>
+        <a href="/admin/doctors" class="{{ 'active' if request.url.path == '/admin/doctors' else '' }}">Doctors</a>
+        <a href="/admin/patients" class="{{ 'active' if request.url.path == '/admin/patients' else '' }}">Patients</a>
+        <a href="/admin/appointments" class="{{ 'active' if request.url.path == '/admin/appointments' else '' }}">All appointments</a>
+      {% endif %}
+    </nav>
+
+    <div class="sidebar-foot">
+      <div class="who">
+        <span class="who-name">{{ current_user.name }}</span>
+        <span class="who-role">{{ current_user.role }}</span>
+      </div>
+      <a href="/logout" class="logout">Log out</a>
+    </div>
+  </aside>
+
+  <main class="content">
+    {% block content %}{% endblock %}
+  </main>
+</div>
+{% else %}
+  {% block guest_content %}{% endblock %}
+{% endif %}
+</body>
+</html>

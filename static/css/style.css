@@ -1,0 +1,574 @@
+/* ===========================================================
+   Meridian Clinic — design tokens
+   Palette: warm paper background, deep teal as the clinical
+   anchor color, a terracotta accent for calls to action, and
+   a muted sage for secondary states. The "pulse line" motif
+   (a calm wave, not a literal heart-rate monitor) is the one
+   signature element, reused sparingly on auth screens and
+   dashboard headers.
+   =========================================================== */
+:root {
+  --bg: #FAF7F2;
+  --surface: #FFFFFF;
+  --surface-alt: #F1ECE2;
+  --border: #E3DCCC;
+
+  --ink: #1F2A28;
+  --ink-muted: #5C6864;
+  --ink-faint: #8B948F;
+
+  --teal: #1F5E5B;
+  --teal-dark: #143F3D;
+  --teal-light: #E3EFEC;
+
+  --coral: #D97757;
+  --coral-dark: #B85C3F;
+  --coral-light: #FBE9E1;
+
+  --sage: #7C9A85;
+
+  --success: #3F8556;
+  --success-light: #E6F1E8;
+  --warning: #B9802A;
+  --warning-light: #FBF0DC;
+  --danger: #BD4F46;
+  --danger-light: #FBEAE7;
+
+  --radius-sm: 6px;
+  --radius: 12px;
+  --radius-lg: 18px;
+  --shadow: 0 1px 2px rgba(31, 42, 40, 0.05), 0 10px 28px rgba(31, 42, 40, 0.07);
+
+  --font-display: "Fraunces", Georgia, serif;
+  --font-body: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", "SFMono-Regular", monospace;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+a { color: inherit; text-decoration: none; }
+
+h1, h2, h3 {
+  font-family: var(--font-display);
+  color: var(--ink);
+  margin: 0;
+  font-weight: 600;
+}
+
+/* ---------- Pulse line signature ---------- */
+.pulse-line {
+  height: 16px;
+  width: 100%;
+  display: block;
+}
+.pulse-line path {
+  fill: none;
+  stroke: var(--coral);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ===========================================================
+   App shell: sidebar + content
+   =========================================================== */
+.shell {
+  display: flex;
+  min-height: 100vh;
+}
+
+.sidebar {
+  width: 232px;
+  flex-shrink: 0;
+  background: var(--teal-dark);
+  color: #EFF5F3;
+  display: flex;
+  flex-direction: column;
+  padding: 28px 20px;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+}
+
+.brand {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 36px;
+}
+.brand-mark {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  color: #FFFFFF;
+}
+.brand-sub {
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #9DBDB8;
+}
+.brand .pulse-line path { stroke: #E8A487; }
+
+.nav {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex-grow: 1;
+}
+.nav a {
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  color: #CFE2DE;
+  font-size: 14px;
+  font-weight: 500;
+}
+.nav a:hover { background: rgba(255,255,255,0.06); color: #fff; }
+.nav a.active { background: rgba(255,255,255,0.12); color: #fff; }
+
+.sidebar-foot {
+  border-top: 1px solid rgba(255,255,255,0.12);
+  padding-top: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.who { display: flex; flex-direction: column; min-width: 0; }
+.who-name {
+  font-size: 13px;
+  font-weight: 600;
+  color: #fff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 130px;
+}
+.who-role {
+  font-size: 11px;
+  text-transform: capitalize;
+  color: #9DBDB8;
+}
+.logout {
+  font-size: 12px;
+  color: #E8A487;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+.logout:hover { color: #fff; }
+
+.content {
+  flex-grow: 1;
+  padding: 36px 44px;
+  max-width: 1080px;
+}
+
+/* ===========================================================
+   Page header
+   =========================================================== */
+.page-header { margin-bottom: 28px; }
+.page-header h1 { font-size: 28px; margin-bottom: 6px; }
+.page-header p { color: var(--ink-muted); margin: 0; font-size: 14.5px; }
+.page-header .pulse-line { width: 120px; margin-top: 14px; }
+
+.page-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+}
+
+/* ===========================================================
+   Cards / stat grid
+   =========================================================== */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 22px;
+}
+
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 14px;
+  margin-bottom: 28px;
+}
+.stat-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px 20px;
+}
+.stat-card .stat-value {
+  font-family: var(--font-display);
+  font-size: 30px;
+  font-weight: 700;
+  color: var(--teal-dark);
+}
+.stat-card .stat-label {
+  font-size: 12.5px;
+  color: var(--ink-muted);
+  margin-top: 2px;
+}
+
+/* ===========================================================
+   Alerts / banners
+   =========================================================== */
+.alert {
+  border-radius: var(--radius);
+  padding: 14px 18px;
+  font-size: 14px;
+  margin-bottom: 20px;
+  border: 1px solid transparent;
+}
+.alert-danger { background: var(--danger-light); color: var(--danger); border-color: rgba(189,79,70,0.25); }
+.alert-success { background: var(--success-light); color: var(--success); border-color: rgba(63,133,86,0.25); }
+.alert-info {
+  background: var(--coral-light);
+  color: var(--coral-dark);
+  border-color: rgba(217,119,87,0.25);
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+.alert-info strong { font-family: var(--font-mono); font-size: 13px; }
+
+/* ===========================================================
+   Buttons
+   =========================================================== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-family: var(--font-body);
+  font-size: 13.5px;
+  font-weight: 600;
+  padding: 9px 16px;
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+.btn-primary { background: var(--teal); color: #fff; }
+.btn-primary:hover { background: var(--teal-dark); }
+.btn-coral { background: var(--coral); color: #fff; }
+.btn-coral:hover { background: var(--coral-dark); }
+.btn-outline { background: transparent; border-color: var(--border); color: var(--ink); }
+.btn-outline:hover { border-color: var(--teal); color: var(--teal); }
+.btn-danger-outline { background: transparent; border-color: rgba(189,79,70,0.4); color: var(--danger); }
+.btn-danger-outline:hover { background: var(--danger-light); }
+.btn-sm { padding: 6px 12px; font-size: 12.5px; }
+.btn-block { width: 100%; }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+/* ===========================================================
+   Forms
+   =========================================================== */
+.form { display: flex; flex-direction: column; gap: 16px; }
+.form label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-muted);
+}
+.form input, .form select, .form textarea {
+  font-family: var(--font-body);
+  font-size: 14.5px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--ink);
+  font-weight: 400;
+}
+.form input:focus, .form select:focus, .form textarea:focus {
+  outline: none;
+  border-color: var(--teal);
+  box-shadow: 0 0 0 3px var(--teal-light);
+}
+.form textarea { resize: vertical; min-height: 90px; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.form-row-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; }
+
+/* role toggle on signup */
+.role-toggle { display: flex; gap: 10px; }
+.role-toggle input { position: absolute; opacity: 0; pointer-events: none; }
+.role-toggle label {
+  flex: 1;
+  text-align: center;
+  padding: 10px 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  font-size: 13.5px;
+  color: var(--ink-muted);
+  cursor: pointer;
+}
+.role-toggle input:checked + label {
+  border-color: var(--teal);
+  background: var(--teal-light);
+  color: var(--teal-dark);
+}
+.doctor-fields { display: none; flex-direction: column; gap: 16px; }
+.doctor-fields.show { display: flex; }
+
+/* ===========================================================
+   Tables
+   =========================================================== */
+table { width: 100%; border-collapse: collapse; }
+.table-wrap {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+th {
+  text-align: left;
+  font-size: 11.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-faint);
+  font-weight: 600;
+  padding: 12px 18px;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface-alt);
+}
+td {
+  padding: 13px 18px;
+  font-size: 14px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+}
+tr:last-child td { border-bottom: none; }
+.cell-time { font-family: var(--font-mono); font-size: 13px; color: var(--ink-muted); }
+.cell-actions { display: flex; gap: 8px; justify-content: flex-end; }
+
+/* ===========================================================
+   Badges (appointment status)
+   =========================================================== */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 700;
+  text-transform: capitalize;
+  letter-spacing: 0.02em;
+}
+.badge-pending { background: var(--warning-light); color: var(--warning); }
+.badge-confirmed { background: var(--teal-light); color: var(--teal-dark); }
+.badge-completed { background: var(--success-light); color: var(--success); }
+.badge-cancelled { background: var(--surface-alt); color: var(--ink-faint); }
+
+/* ===========================================================
+   Doctor cards (find a doctor grid)
+   =========================================================== */
+.filter-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+}
+.chip {
+  font-size: 13px;
+  font-weight: 600;
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  color: var(--ink-muted);
+}
+.chip.active { background: var(--teal); border-color: var(--teal); color: #fff; }
+.chip:hover:not(.active) { border-color: var(--teal); color: var(--teal); }
+
+.doctor-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 16px;
+}
+.doctor-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.doctor-avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--teal-light);
+  color: var(--teal-dark);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.doctor-name { font-size: 16px; font-weight: 700; }
+.doctor-specialization { color: var(--coral-dark); font-size: 13px; font-weight: 600; }
+.doctor-meta { font-size: 13px; color: var(--ink-muted); }
+
+/* ===========================================================
+   Slot picker (booking page)
+   =========================================================== */
+.slot-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(90px, 1fr));
+  gap: 8px;
+  margin: 16px 0 24px;
+}
+.slot-grid input { position: absolute; opacity: 0; pointer-events: none; }
+.slot-grid label {
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  padding: 9px 6px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--ink);
+  cursor: pointer;
+}
+.slot-grid input:checked + label {
+  background: var(--teal);
+  border-color: var(--teal);
+  color: #fff;
+}
+.empty-note {
+  color: var(--ink-faint);
+  font-size: 13.5px;
+  padding: 18px 0;
+}
+
+/* ===========================================================
+   Empty states
+   =========================================================== */
+.empty-state {
+  text-align: center;
+  padding: 56px 24px;
+  color: var(--ink-muted);
+}
+.empty-state h3 { font-size: 17px; margin-bottom: 6px; color: var(--ink); }
+.empty-state p { font-size: 14px; margin: 0 0 16px; }
+
+/* ===========================================================
+   Auth screens (guest)
+   =========================================================== */
+.auth-screen {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+.auth-card {
+  width: 100%;
+  max-width: 400px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+  padding: 36px 32px;
+}
+.brand-standalone { margin-bottom: 24px; }
+.brand-standalone .brand-mark { color: var(--teal-dark); }
+.brand-standalone .brand-sub { color: var(--ink-faint); }
+.brand-standalone .pulse-line { width: 100px; margin-top: 8px; }
+
+.auth-card h1 { font-size: 23px; margin-bottom: 4px; }
+.auth-tagline { color: var(--ink-muted); font-size: 14px; margin: 0 0 22px; }
+.auth-switch { text-align: center; font-size: 13.5px; color: var(--ink-muted); margin: 18px 0 0; }
+.auth-switch a { color: var(--teal); font-weight: 700; }
+.auth-hint {
+  text-align: center;
+  font-size: 12px;
+  color: var(--ink-faint);
+  margin: 10px 0 0;
+  font-family: var(--font-mono);
+}
+
+/* ===========================================================
+   Detail panels (medical record, appointment detail)
+   =========================================================== */
+.detail-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px 24px;
+  margin-bottom: 4px;
+}
+.detail-item .detail-label {
+  font-size: 11.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--ink-faint);
+  margin-bottom: 3px;
+}
+.detail-item .detail-value { font-size: 14.5px; }
+
+.record-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px 22px;
+  margin-bottom: 14px;
+}
+.record-card .record-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 12px;
+}
+.record-card .record-doctor { font-weight: 700; font-size: 15px; }
+.record-card .record-date { font-family: var(--font-mono); font-size: 12.5px; color: var(--ink-faint); }
+.record-card .record-section { margin-top: 10px; }
+.record-card .record-section-label {
+  font-size: 11.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--ink-faint);
+  margin-bottom: 4px;
+}
+
+/* ===========================================================
+   Responsive
+   =========================================================== */
+@media (max-width: 860px) {
+  .shell { flex-direction: column; }
+  .sidebar {
+    width: 100%;
+    height: auto;
+    position: relative;
+    flex-direction: row;
+    align-items: center;
+    padding: 16px 20px;
+    gap: 20px;
+  }
+  .brand { margin-bottom: 0; }
+  .brand .pulse-line, .brand-sub { display: none; }
+  .nav { flex-direction: row; flex-wrap: wrap; flex-grow: 1; }
+  .sidebar-foot { border-top: none; padding-top: 0; }
+  .who-name { max-width: 90px; }
+  .content { padding: 24px 20px; }
+  .form-row, .form-row-3 { grid-template-columns: 1fr; }
+  .detail-grid { grid-template-columns: 1fr; }
+}

@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% block title %}My schedule · Meridian Clinic{% endblock %}
+{% block content %}
+
+<div class="page-header">
+  <h1>My schedule</h1>
+  <p>Set the windows when patients can book you.</p>
+</div>
+
+<div class="page-toolbar">
+  <h2 style="font-size:17px;">Weekly availability</h2>
+</div>
+
+{% if rows %}
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th>Day</th>
+        <th>Start</th>
+        <th>End</th>
+        <th>Slot length</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for row in rows %}
+      <tr>
+        <td>{{ day_names[row.day_of_week] }}</td>
+        <td class="cell-time">{{ row.start_time }}</td>
+        <td class="cell-time">{{ row.end_time }}</td>
+        <td>{{ row.slot_minutes }} min</td>
+        <td class="cell-actions">
+          <form method="post" action="/doctor/schedule/{{ row.id }}/delete">
+            <button type="submit" class="btn btn-danger-outline btn-sm">Remove</button>
+          </form>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% else %}
+<div class="card empty-state">
+  <h3>No availability set</h3>
+  <p>Add a window below so patients can start booking you.</p>
+</div>
+{% endif %}
+
+<div class="card" style="margin-top:24px;">
+  <h2 style="font-size:16px; margin-bottom:16px;">Add a new window</h2>
+  <form class="form" method="post" action="/doctor/schedule">
+    <div class="form-row-3">
+      <div>
+        <label for="day_of_week">Day</label>
+        <select id="day_of_week" name="day_of_week" required>
+          {% for name in day_names %}
+          <option value="{{ loop.index0 }}">{{ name }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div>
+        <label for="start_time">Start time</label>
+        <input type="time" id="start_time" name="start_time" required>
+      </div>
+      <div>
+        <label for="end_time">End time</label>
+        <input type="time" id="end_time" name="end_time" required>
+      </div>
+    </div>
+    <div>
+      <label for="slot_minutes">Slot length (minutes)</label>
+      <input type="number" id="slot_minutes" name="slot_minutes" value="30" min="5" step="5" required>
+    </div>
+    <button type="submit" class="btn btn-primary">Add window</button>
+  </form>
+</div>
+
+{% endblock %}

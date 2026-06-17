@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% block title %}Dashboard · Meridian Clinic{% endblock %}
+{% block content %}
+
+<div class="page-header">
+  <h1>Hello, {{ current_user.name.split(" ")[0] }}</h1>
+  <p>Here's where things stand with your care.</p>
+  <svg class="pulse-line" viewBox="0 0 220 20" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0,10 H68 L78,10 L86,2 L96,18 L106,10 L118,10 L126,5 L136,15 L146,10 H220" />
+  </svg>
+</div>
+
+{% if reminder %}
+<div class="alert alert-info">
+  <span>Upcoming:</span>
+  <strong>{{ reminder.appointment_date.strftime('%a, %d %b') }} at {{ reminder.appointment_time }}</strong>
+  <span>with Dr. {{ reminder.doctor.user.name }} ({{ reminder.doctor.specialization }})</span>
+</div>
+{% endif %}
+
+<div class="stat-grid">
+  <div class="stat-card">
+    <div class="stat-value">{{ upcoming|length }}</div>
+    <div class="stat-label">Upcoming visits</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-value">{{ total_appointments }}</div>
+    <div class="stat-label">Total appointments</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-value">{{ completed_count }}</div>
+    <div class="stat-label">Completed visits</div>
+  </div>
+</div>
+
+<div class="page-toolbar">
+  <h2 style="font-size:17px;">Next up</h2>
+  <a href="/patient/doctors" class="btn btn-coral btn-sm">Book an appointment</a>
+</div>
+
+{% if upcoming %}
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th>Date</th>
+        <th>Time</th>
+        <th>Doctor</th>
+        <th>Specialization</th>
+        <th>Status</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for appt in upcoming %}
+      <tr>
+        <td>{{ appt.appointment_date.strftime('%d %b %Y') }}</td>
+        <td class="cell-time">{{ appt.appointment_time }}</td>
+        <td>Dr. {{ appt.doctor.user.name }}</td>
+        <td>{{ appt.doctor.specialization }}</td>
+        <td><span class="badge badge-{{ appt.status }}">{{ appt.status }}</span></td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% else %}
+<div class="card empty-state">
+  <h3>Nothing booked yet</h3>
+  <p>Find a doctor and pick a time that works for you.</p>
+  <a href="/patient/doctors" class="btn btn-primary">Find a doctor</a>
+</div>
+{% endif %}
+
+{% endblock %}

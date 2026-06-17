@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block title %}Dashboard · Meridian Clinic{% endblock %}
+{% block content %}
+
+<div class="page-header">
+  <h1>Hello, Dr. {{ current_user.name.split(" ")[0] }}</h1>
+  <p>Here's what today looks like.</p>
+  <svg class="pulse-line" viewBox="0 0 220 20" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0,10 H68 L78,10 L86,2 L96,18 L106,10 L118,10 L126,5 L136,15 L146,10 H220" />
+  </svg>
+</div>
+
+{% if not profile %}
+<div class="alert alert-danger">Your doctor profile couldn't be found. Please contact the clinic admin.</div>
+{% endif %}
+
+<div class="stat-grid">
+  <div class="stat-card">
+    <div class="stat-value">{{ todays_appts|length }}</div>
+    <div class="stat-label">Appointments today</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-value">{{ pending_count }}</div>
+    <div class="stat-label">Awaiting confirmation</div>
+  </div>
+</div>
+
+<div class="page-toolbar">
+  <h2 style="font-size:17px;">Today &middot; {{ today.strftime('%d %b %Y') }}</h2>
+  <a href="/doctor/appointments" class="btn btn-outline btn-sm">View all appointments</a>
+</div>
+
+{% if todays_appts %}
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th>Time</th>
+        <th>Patient</th>
+        <th>Reason</th>
+        <th>Status</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for appt in todays_appts %}
+      <tr>
+        <td class="cell-time">{{ appt.appointment_time }}</td>
+        <td>{{ appt.patient.name }}</td>
+        <td>{{ appt.reason or "—" }}</td>
+        <td><span class="badge badge-{{ appt.status }}">{{ appt.status }}</span></td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% else %}
+<div class="card empty-state">
+  <h3>Nothing on the books today</h3>
+  <p>Appointments your patients book will show up here.</p>
+</div>
+{% endif %}
+
+{% endblock %}

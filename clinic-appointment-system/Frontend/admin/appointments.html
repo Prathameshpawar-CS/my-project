@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}All appointments · Meridian Clinic{% endblock %}
+{% block content %}
+
+<div class="page-header">
+  <h1>All appointments</h1>
+  <p>Every visit booked across the clinic.</p>
+</div>
+
+<div class="filter-row">
+  <a href="/admin/appointments" class="chip {{ 'active' if not selected_status else '' }}">All</a>
+  <a href="/admin/appointments?status=pending" class="chip {{ 'active' if selected_status == 'pending' else '' }}">Pending</a>
+  <a href="/admin/appointments?status=confirmed" class="chip {{ 'active' if selected_status == 'confirmed' else '' }}">Confirmed</a>
+  <a href="/admin/appointments?status=completed" class="chip {{ 'active' if selected_status == 'completed' else '' }}">Completed</a>
+  <a href="/admin/appointments?status=cancelled" class="chip {{ 'active' if selected_status == 'cancelled' else '' }}">Cancelled</a>
+</div>
+
+{% if appointments %}
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th>Date</th>
+        <th>Time</th>
+        <th>Patient</th>
+        <th>Doctor</th>
+        <th>Specialization</th>
+        <th>Status</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for appt in appointments %}
+      <tr>
+        <td>{{ appt.appointment_date.strftime('%d %b %Y') }}</td>
+        <td class="cell-time">{{ appt.appointment_time }}</td>
+        <td>{{ appt.patient.name }}</td>
+        <td>Dr. {{ appt.doctor.user.name }}</td>
+        <td>{{ appt.doctor.specialization }}</td>
+        <td><span class="badge badge-{{ appt.status }}">{{ appt.status }}</span></td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% else %}
+<div class="card empty-state">
+  <h3>No appointments here</h3>
+  <p>Try a different filter.</p>
+</div>
+{% endif %}
+
+{% endblock %}

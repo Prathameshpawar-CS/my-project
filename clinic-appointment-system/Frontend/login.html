@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Log in · Meridian Clinic{% endblock %}
+{% block guest_content %}
+<div class="auth-screen">
+  <div class="auth-card">
+    <div class="brand-standalone">
+      <span class="brand-mark">Meridian</span>
+      <svg class="pulse-line" viewBox="0 0 220 20" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0,10 H68 L78,10 L86,2 L96,18 L106,10 L118,10 L126,5 L136,15 L146,10 H220" />
+      </svg>
+      <span class="brand-sub">Clinic</span>
+    </div>
+
+    <h1>Welcome back</h1>
+    <p class="auth-tagline">Care, on time.</p>
+
+    {% if error %}<div class="alert alert-danger">{{ error }}</div>{% endif %}
+
+    <form method="post" action="/login" class="form">
+      <label>Email
+        <input type="email" name="email" required autofocus>
+      </label>
+      <label>Password
+        <input type="password" name="password" required>
+      </label>
+      <button type="submit" class="btn btn-primary btn-block">Log in</button>
+    </form>
+
+    <p class="auth-switch">New here? <a href="/signup">Create an account</a></p>
+    <p class="auth-hint">Admin demo login: admin@clinic.com / admin123</p>
+  </div>
+</div>
+{% endblock %}

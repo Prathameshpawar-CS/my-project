@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}Overview · Meridian Clinic{% endblock %}
+{% block content %}
+
+<div class="page-header">
+  <h1>Clinic overview</h1>
+  <p>A snapshot of how Meridian is running.</p>
+  <svg class="pulse-line" viewBox="0 0 220 20" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0,10 H68 L78,10 L86,2 L96,18 L106,10 L118,10 L126,5 L136,15 L146,10 H220" />
+  </svg>
+</div>
+
+<div class="stat-grid">
+  <div class="stat-card">
+    <div class="stat-value">{{ total_patients }}</div>
+    <div class="stat-label">Patients</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-value">{{ total_doctors }}</div>
+    <div class="stat-label">Doctors</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-value">{{ todays_count }}</div>
+    <div class="stat-label">Appointments today</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-value">{{ pending_count }}</div>
+    <div class="stat-label">Awaiting confirmation</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-value">{{ total_appointments }}</div>
+    <div class="stat-label">Total appointments</div>
+  </div>
+</div>
+
+<div class="page-toolbar">
+  <h2 style="font-size:17px;">Quick links</h2>
+</div>
+<div class="filter-row">
+  <a href="/admin/doctors" class="chip">Doctors</a>
+  <a href="/admin/patients" class="chip">Patients</a>
+  <a href="/admin/appointments" class="chip">All appointments</a>
+</div>
+
+{% endblock %}

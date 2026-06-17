@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}Medical records · Meridian Clinic{% endblock %}
+{% block content %}
+
+<div class="page-header">
+  <h1>Medical records</h1>
+  <p>Diagnoses and prescriptions from your past visits.</p>
+</div>
+
+{% if records %}
+{% for record in records %}
+<div class="record-card">
+  <div class="record-head">
+    <span class="record-doctor">Dr. {{ record.doctor.user.name }} &middot; {{ record.doctor.specialization }}</span>
+    <span class="record-date">{{ record.created_at.strftime('%d %b %Y') }}</span>
+  </div>
+
+  <div class="record-section">
+    <div class="record-section-label">Diagnosis</div>
+    <div>{{ record.diagnosis }}</div>
+  </div>
+
+  {% if record.prescription %}
+  <div class="record-section">
+    <div class="record-section-label">Prescription</div>
+    <div>{{ record.prescription }}</div>
+  </div>
+  {% endif %}
+
+  {% if record.notes %}
+  <div class="record-section">
+    <div class="record-section-label">Notes</div>
+    <div>{{ record.notes }}</div>
+  </div>
+  {% endif %}
+</div>
+{% endfor %}
+{% else %}
+<div class="card empty-state">
+  <h3>No records yet</h3>
+  <p>Records appear here once a doctor completes a visit.</p>
+</div>
+{% endif %}
+
+{% endblock %}

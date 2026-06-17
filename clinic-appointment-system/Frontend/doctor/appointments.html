@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% block title %}Appointments · Meridian Clinic{% endblock %}
+{% block content %}
+
+<div class="page-header">
+  <h1>Appointments</h1>
+  <p>Confirm, complete, or cancel visits, and add medical records.</p>
+</div>
+
+<div class="filter-row">
+  <a href="/doctor/appointments" class="chip {{ 'active' if not selected_status else '' }}">All</a>
+  <a href="/doctor/appointments?status=pending" class="chip {{ 'active' if selected_status == 'pending' else '' }}">Pending</a>
+  <a href="/doctor/appointments?status=confirmed" class="chip {{ 'active' if selected_status == 'confirmed' else '' }}">Confirmed</a>
+  <a href="/doctor/appointments?status=completed" class="chip {{ 'active' if selected_status == 'completed' else '' }}">Completed</a>
+  <a href="/doctor/appointments?status=cancelled" class="chip {{ 'active' if selected_status == 'cancelled' else '' }}">Cancelled</a>
+</div>
+
+{% if appointments %}
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th>Date</th>
+        <th>Time</th>
+        <th>Patient</th>
+        <th>Reason</th>
+        <th>Status</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for appt in appointments %}
+      <tr>
+        <td>{{ appt.appointment_date.strftime('%d %b %Y') }}</td>
+        <td class="cell-time">{{ appt.appointment_time }}</td>
+        <td>{{ appt.patient.name }}</td>
+        <td>{{ appt.reason or "—" }}</td>
+        <td><span class="badge badge-{{ appt.status }}">{{ appt.status }}</span></td>
+        <td class="cell-actions">
+          {% if appt.status == "pending" %}
+          <form method="post" action="/doctor/appointments/{{ appt.id }}/status">
+            <input type="hidden" name="new_status" value="confirmed">
+            <button type="submit" class="btn btn-primary btn-sm">Confirm</button>
+          </form>
+          <form method="post" action="/doctor/appointments/{{ appt.id }}/status">
+            <input type="hidden" name="new_status" value="cancelled">
+            <button type="submit" class="btn btn-danger-outline btn-sm">Cancel</button>
+          </form>
+          {% elif appt.status == "confirmed" %}
+          <a href="/doctor/appointments/{{ appt.id }}/record" class="btn btn-coral btn-sm">Add record</a>
+          <form method="post" action="/doctor/appointments/{{ appt.id }}/status">
+            <input type="hidden" name="new_status" value="cancelled">
+            <button type="submit" class="btn btn-danger-outline btn-sm">Cancel</button>
+          </form>
+          {% elif appt.status == "completed" %}
+          <a href="/doctor/appointments/{{ appt.id }}/record" class="btn btn-outline btn-sm">View record</a>
+          {% endif %}
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% else %}
+<div class="card empty-state">
+  <h3>No appointments here</h3>
+  <p>Try a different filter, or check back once patients start booking.</p>
+</div>
+{% endif %}
+
+{% endblock %}

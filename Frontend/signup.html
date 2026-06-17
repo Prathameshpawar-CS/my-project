@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block title %}Create account · Meridian Clinic{% endblock %}
+{% block guest_content %}
+<div class="auth-screen">
+  <div class="auth-card">
+    <div class="brand-standalone">
+      <span class="brand-mark">Meridian</span>
+      <svg class="pulse-line" viewBox="0 0 220 20" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0,10 H68 L78,10 L86,2 L96,18 L106,10 L118,10 L126,5 L136,15 L146,10 H220" />
+      </svg>
+      <span class="brand-sub">Clinic</span>
+    </div>
+
+    <h1>Create your account</h1>
+    <p class="auth-tagline">Set up your space in a minute.</p>
+
+    {% if error %}<div class="alert alert-danger">{{ error }}</div>{% endif %}
+
+    <form method="post" action="/signup" class="form" id="signup-form">
+      <div class="role-toggle">
+        <input type="radio" id="role-patient" name="role" value="patient" checked>
+        <label for="role-patient">I'm a patient</label>
+        <input type="radio" id="role-doctor" name="role" value="doctor">
+        <label for="role-doctor">I'm a doctor</label>
+      </div>
+
+      <label>Full name
+        <input type="text" name="name" required>
+      </label>
+      <label>Email
+        <input type="email" name="email" required>
+      </label>
+      <label>Phone
+        <input type="tel" name="phone" required>
+      </label>
+      <label>Password
+        <input type="password" name="password" required>
+      </label>
+
+      <div class="doctor-fields" id="doctor-fields">
+        <label>Specialization
+          <input type="text" name="specialization" placeholder="e.g. Cardiology">
+        </label>
+        <label>Qualification
+          <input type="text" name="qualification" placeholder="e.g. MBBS, MD">
+        </label>
+        <label>Consultation fee (₹)
+          <input type="number" name="consultation_fee" min="0" step="50" placeholder="e.g. 600">
+        </label>
+      </div>
+
+      <button type="submit" class="btn btn-primary btn-block">Create account</button>
+    </form>
+
+    <p class="auth-switch">Already have an account? <a href="/login">Log in</a></p>
+  </div>
+</div>
+
+<script>
+  function syncDoctorFields() {
+    var isDoctor = document.getElementById('role-doctor').checked;
+    document.getElementById('doctor-fields').classList.toggle('show', isDoctor);
+  }
+  document.getElementById('role-patient').addEventListener('change', syncDoctorFields);
+  document.getElementById('role-doctor').addEventListener('change', syncDoctorFields);
+  syncDoctorFields();
+</script>
+{% endblock %}

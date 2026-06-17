@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Medical record · Meridian Clinic{% endblock %}
+{% block content %}
+
+<div class="page-header">
+  <h1>{{ "Edit" if existing else "Add" }} medical record</h1>
+  <p>For {{ appointment.patient.name }} &middot; {{ appointment.appointment_date.strftime('%d %b %Y') }} at {{ appointment.appointment_time }}</p>
+</div>
+
+<div class="card">
+  <div class="detail-grid" style="margin-bottom:20px;">
+    <div class="detail-item">
+      <div class="detail-label">Patient</div>
+      <div class="detail-value">{{ appointment.patient.name }}</div>
+    </div>
+    <div class="detail-item">
+      <div class="detail-label">Reason for visit</div>
+      <div class="detail-value">{{ appointment.reason or "—" }}</div>
+    </div>
+  </div>
+
+  <form class="form" method="post" action="/doctor/appointments/{{ appointment.id }}/record">
+    <div>
+      <label for="diagnosis">Diagnosis</label>
+      <textarea id="diagnosis" name="diagnosis" required>{{ existing.diagnosis if existing else "" }}</textarea>
+    </div>
+    <div>
+      <label for="prescription">Prescription</label>
+      <textarea id="prescription" name="prescription">{{ existing.prescription if existing else "" }}</textarea>
+    </div>
+    <div>
+      <label for="notes">Notes</label>
+      <textarea id="notes" name="notes">{{ existing.notes if existing else "" }}</textarea>
+    </div>
+    <button type="submit" class="btn btn-coral">{{ "Update record" if existing else "Save record & mark completed" }}</button>
+  </form>
+</div>
+
+{% endblock %}
